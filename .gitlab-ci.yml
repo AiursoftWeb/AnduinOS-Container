@@ -36,6 +36,8 @@ deploy_docker_all:
         echo "Building and pushing suite: $SUITE"
         if [ "$SUITE" = "$LATEST_SUITE" ]; then
           docker buildx build . \
+            --pull \
+            --no-cache \
             --platform linux/amd64,linux/arm64 \
             --build-arg UBUNTU_SUITE="$SUITE" \
             -t "hub.aiursoft.com/$IMAGE_NAMESPACE/$IMAGE_NAME:$SUITE" \
@@ -45,6 +47,8 @@ deploy_docker_all:
             --push
         else
           docker buildx build . \
+            --pull \
+            --no-cache \
             --platform linux/amd64,linux/arm64 \
             --build-arg UBUNTU_SUITE="$SUITE" \
             -t "hub.aiursoft.com/$IMAGE_NAMESPACE/$IMAGE_NAME:$SUITE" \
