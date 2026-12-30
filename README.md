@@ -65,9 +65,9 @@ Build logic lives in:
 
 Security and trust:
 
-- debootstrap is executed with an explicit Ubuntu archive keyring (`--keyring=...`)
+- debootstrap is executed with an explicit Ubuntu archive keyring (`--keyring=...`) against `${DEBOOTSTRAP_MIRROR:-https://mirror.aiursoft.com/ubuntu/}` (verifying packages against the upstream Ubuntu archive signing key downloaded from `UBUNTU_ARCHIVE_KEYRING_URL`)
 - the keyring is then installed into the rootfs at `/usr/share/keyrings/ubuntu-archive-keyring.gpg`
-- APT deb822 source entries use `Signed-By` for both Ubuntu and AnduinOS repositories
+- APT deb822 source entries use `Signed-By` for both Ubuntu (`http://archive.ubuntu.com/ubuntu`) and AnduinOS (`$APKG_SERVER`, defaulting to `https://packages.anduinos.com`) repositories
 - package installation happens in the Docker build stage instead of a manual chroot
 
 ## Configuration
@@ -137,4 +137,4 @@ We're also interested in your feedback on the future of this project. You can su
 
 ## License
 
-Licensed under [GPL-3.0](LICENSE).
+This container build-script repository is licensed under [GPL-3.0](LICENSE). Packages installed inside built container images retain their respective upstream licenses.

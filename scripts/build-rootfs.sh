@@ -23,14 +23,14 @@ amd64|arm64)
     ;;
 esac
 
-DEBOOTSTRAP_MIRROR="https://mirror.aiursoft.com/ubuntu/"
+DEBOOTSTRAP_MIRROR="${DEBOOTSTRAP_MIRROR:-https://mirror.aiursoft.com/ubuntu/}"
 
 rm -rf "$ROOTFS_DIR"
 mkdir -p "$ROOTFS_DIR"
 
 DEBOOTSTRAP_SCRIPT="/usr/share/debootstrap/scripts/$UBUNTU_SUITE"
 if [[ ! -e "$DEBOOTSTRAP_SCRIPT" ]]; then
-    if [[ "$UBUNTU_SUITE" == "resolute" && -e /usr/share/debootstrap/scripts/gutsy ]]; then
+    if [[ -e /usr/share/debootstrap/scripts/gutsy ]]; then
         ln -s /usr/share/debootstrap/scripts/gutsy "$DEBOOTSTRAP_SCRIPT"
     else
         echo "Unsupported Ubuntu suite for local debootstrap scripts: $UBUNTU_SUITE" >&2
